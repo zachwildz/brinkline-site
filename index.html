@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brinkline — AI Solutions for Growing Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFFFF;
+    --navy: #1B2D4F;
+    --navy-light: #2A4270;
+    --amber: #E8A045;
+    --amber-light: #F2BB6E;
+    --sage: #7BA05B;
+    --text: #2C2C2C;
+    --text-muted: #7A7A7A;
+    --card-bg: #FFFFFF;
+    --border: rgba(27,45,79,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250, 247, 242, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--amber); }
+
+  .nav-links {
+    display: flex; gap: 2rem; align-items: center;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--navy); }
+
+  .nav-cta {
+    background: var(--navy);
+    color: white !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 100px;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--navy-light) !important;
+    transform: translateY(-1px);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  .hero-blob-1 {
+    width: 500px; height: 500px;
+    background: var(--amber);
+    top: -100px; right: -100px;
+    animation: blobFloat 8s ease-in-out infinite;
+  }
+
+  .hero-blob-2 {
+    width: 400px; height: 400px;
+    background: var(--navy);
+    bottom: 0; left: -80px;
+    animation: blobFloat 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(20px, -30px) scale(1.05); }
+    66% { transform: translate(-10px, 20px) scale(0.97); }
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(232, 160, 69, 0.15);
+    border: 1px solid rgba(232, 160, 69, 0.35);
+    color: #B87820;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--amber);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--navy);
+    max-width: 820px;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--amber);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-top: 1.5rem;
+    font-weight: 400;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+    margin-top: 2.5rem;
+    flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--navy);
+    color: white;
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(27,45,79,0.25);
+  }
+
+  .btn-primary:hover {
+    background: var(--navy-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(27,45,79,0.3);
+  }
+
+  .btn-secondary {
+    color: var(--navy);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    transition: all 0.25s;
+    background: white;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+  }
+
+  .hero-trust {
+    margin-top: 4rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .trust-icons {
+    display: flex; gap: 2rem; align-items: center;
+    justify-content: center;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .trust-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .trust-item svg { color: var(--sage); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 2rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-top: 1rem;
+  }
+
+  /* SERVICES */
+  .services { background: var(--warm-white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .service-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(27,45,79,0.12);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 50px; height: 50px;
+    background: rgba(27,45,79,0.07);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .service-tag {
+    display: inline-block;
+    background: rgba(232,160,69,0.15);
+    color: #B87820;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    margin-top: 1rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* LIVE CALL INTELLIGENCE */
+  .callintel {
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .callintel::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,160,69,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .callintel-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 750px) {
+    .callintel-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  .callintel-ui {
+    background: var(--navy);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(27,45,79,0.2);
+    position: relative;
+  }
+
+  .callintel-bar {
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .callintel-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+
+  .call-live-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(123,160,91,0.2);
+    border: 1px solid rgba(123,160,91,0.4);
+    color: #9fd471;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    margin-left: auto;
+  }
+
+  .call-live-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: #9fd471;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .call-transcript {
+    display: flex; flex-direction: column; gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .call-line {
+    display: flex; gap: 0.7rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .call-line .who {
+    font-weight: 700;
+    min-width: 50px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-top: 2px;
+  }
+
+  .call-line.agent .who { color: var(--amber-light); }
+  .call-line.client .who { color: rgba(255,255,255,0.4); }
+  .call-line .text { color: rgba(255,255,255,0.75); }
+
+  .ai-suggestion {
+    background: rgba(232,160,69,0.12);
+    border: 1px solid rgba(232,160,69,0.3);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+  }
+
+  .ai-suggestion-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  .ai-suggestion-text {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .callintel-features {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .callintel-features li {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+
+  .ci-icon {
+    width: 40px; height: 40px;
+    background: rgba(232,160,69,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .ci-text h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+
+  .ci-text p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* HOW IT WORKS */
+  .how { background: var(--cream); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 3.5rem;
+    position: relative;
+  }
+
+  .step {
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .step-num {
+    width: 52px; height: 52px;
+    background: var(--navy);
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+  }
+
+  .step h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .step p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* FOCUS SECTION - Sales */
+  .focus {
+    background: var(--navy);
+    color: white;
+  }
+
+  .focus .section-label { color: var(--amber-light); }
+  .focus .section-title { color: white; }
+  .focus .section-sub { color: rgba(255,255,255,0.6); }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 700px) {
+    .focus-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .focus-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .focus-list li {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+  }
+
+  .focus-check {
+    width: 22px; height: 22px;
+    background: rgba(232,160,69,0.2);
+    border: 1.5px solid var(--amber);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--amber-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .focus-visual {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 2rem;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+  }
+
+  .stat-card .num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--amber-light);
+    line-height: 1;
+  }
+
+  .stat-card .label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.4rem;
+    line-height: 1.4;
+  }
+
+  .focus-quote {
+    margin-top: 1.5rem;
+    background: rgba(232,160,69,0.12);
+    border-left: 3px solid var(--amber);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 12px 12px 0;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* PRICING */
+  .pricing { background: var(--warm-white); }
+
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    align-items: start;
+  }
+
+  .plan {
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 2.2rem;
+    transition: all 0.3s;
+  }
+
+  .plan:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(27,45,79,0.1);
+  }
+
+  .plan.featured {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+    transform: scale(1.03);
+  }
+
+  .plan.featured:hover { transform: scale(1.03) translateY(-4px); }
+
+  .plan-badge {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--navy);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .plan h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .plan.featured h3 { color: white; }
+
+  .plan-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .plan.featured .plan-desc { color: rgba(255,255,255,0.6); }
+
+  .plan-price {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .plan.featured .plan-price { color: var(--amber-light); }
+  .plan-price span { font-size: 1rem; font-weight: 400; color: var(--text-muted); font-family: 'DM Sans', sans-serif; }
+  .plan.featured .plan-price span { color: rgba(255,255,255,0.5); }
+
+  .plan-features {
+    list-style: none;
+    margin: 1.5rem 0;
+    display: flex; flex-direction: column; gap: 0.7rem;
+  }
+
+  .plan-features li {
+    font-size: 0.88rem;
+    display: flex; align-items: center; gap: 0.6rem;
+    color: var(--text);
+  }
+
+  .plan.featured .plan-features li { color: rgba(255,255,255,0.85); }
+
+  .plan-features li::before {
+    content: '✓';
+    color: var(--sage);
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+
+  .plan.featured .plan-features li::before { color: var(--amber-light); }
+
+  .plan .btn-primary {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    width: 100%;
+  }
+
+  .plan.featured .btn-primary {
+    background: var(--amber);
+    color: var(--navy);
+    box-shadow: 0 4px 20px rgba(232,160,69,0.4);
+  }
+
+  .plan.featured .btn-primary:hover { background: var(--amber-light); }
+
+  .plan-outline {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1.5px solid var(--border);
+    color: var(--navy);
+    transition: all 0.25s;
+  }
+
+  .plan-outline:hover {
+    border-color: var(--navy);
+    background: rgba(27,45,79,0.05);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--cream);
+    text-align: center;
+  }
+
+  .cta-box {
+    background: var(--navy);
+    border-radius: 28px;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: var(--amber);
+    border-radius: 50%;
+    opacity: 0.1;
+  }
+
+  .cta-box .section-title { color: white; }
+  .cta-box .section-sub {
+    color: rgba(255,255,255,0.6);
+    margin: 1rem auto 1.4rem;
+    max-width: 640px;
+  }
+
+  .cta-box .btn-primary {
+    background: var(--amber);
+    color: var(--navy);
+    margin-top: 0;
+    box-shadow: 0 4px 24px rgba(232,160,69,0.4);
+    font-size: 1rem;
+    padding: 1rem 2.5rem;
+  }
+
+  .cta-box .btn-primary:hover {
+    background: var(--amber-light);
+    box-shadow: 0 8px 32px rgba(232,160,69,0.5);
+  }
+
+  /* CALL MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 27, 47, 0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 200;
+  }
+
+  .modal-overlay.is-open { display: flex; }
+  body.modal-open { overflow: hidden; }
+
+  .modal-card {
+    width: min(760px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--warm-white);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 70px rgba(17,27,47,0.25);
+    padding: 2rem 2rem 2.8rem;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--warm-white);
+    color: var(--navy);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .modal-title {
+    font-family: 'Fraunces', serif;
+    color: var(--navy);
+    font-size: 1.8rem;
+    line-height: 1.2;
+    margin-right: 2rem;
+  }
+
+  .modal-sub {
+    margin-top: 0.7rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .modal-form {
+    margin-top: 1.5rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+
+  .modal-field { display: flex; flex-direction: column; gap: 0.35rem; }
+  .modal-field.full { grid-column: 1 / -1; }
+
+  .modal-field label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .modal-field input,
+  .modal-field select,
+  .modal-field textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.7rem 0.8rem;
+  }
+
+  .modal-field textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .modal-submit {
+    margin-top: 1.25rem;
+    margin-bottom: 0.85rem;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+  }
+
+  .modal-note {
+    margin-top: 0;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    padding-bottom: 0.2rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+    .plan.featured { transform: none; }
+    .plan.featured:hover { transform: translateY(-4px); }
+    .modal-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Brink<span>line</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#callintel">AI Layer</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+
+  <div class="hero-eyebrow">AI Modernization for Growing Companies</div>
+
+  <h1>
+    Upgrade your systems.<br>
+    Keep <em>full control.</em>
+  </h1>
+
+  <p class="hero-sub">
+    Brinkline helps out-of-date businesses modernize their digital engine, then adds an AI layer that handles response, follow-up, and tracking without taking control away from your team.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary open-call-modal" data-source="Hero CTA">Request a Free Modernization Plan</a>
+    <a href="#services" class="btn-secondary">See What We Do →</a>
+  </div>
+
+  <p class="hero-trust">Built for teams running on outdated systems</p>
+  <div class="trust-icons">
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="7" r="7"/></svg>
+      Sales Agencies
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="7" r="7"/></svg>
+      Home Services
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="7" r="7"/></svg>
+      Professional Services
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="7" r="7"/></svg>
+      Multi-Location Brands
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <p class="section-label reveal">Core Service</p>
+    <h2 class="section-title reveal">We modernize your engine,<br>then deploy your AI agent layer.</h2>
+    <p class="section-sub reveal">First we clean up the foundation: website, forms, CRM flow, and handoffs. Then we add agents that respond fast, book faster, and track everything.</p>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🏗️</div>
+        <h3>Digital Foundation Rebuild</h3>
+        <p>We modernize your website, forms, and mobile experience so your business has a reliable base for growth and automation.</p>
+        <div class="service-tag">Modern Core</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🧭</div>
+        <h3>CRM + Workflow Integration</h3>
+        <p>We connect lead sources, pipeline stages, and team handoffs so your operations run in one clean, trackable system.</p>
+        <div class="service-tag">Connected Stack</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⚡</div>
+        <h3>Lead Response</h3>
+        <p>Responds instantly to website, ad, and social leads so opportunities are engaged while intent is still high.</p>
+        <div class="service-tag">Speed to Lead</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📅</div>
+        <h3>Appointment Setter</h3>
+        <p>Books meetings automatically, confirms attendance, and handles reminders so calendars stay full and organized.</p>
+        <div class="service-tag">Calendar Automation</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📲</div>
+        <h3>Sales Follow-Up</h3>
+        <p>Runs text and email follow-up for active quotes and open opportunities so your pipeline keeps moving.</p>
+        <div class="service-tag">Pipeline Progression</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💬</div>
+        <h3>Social Commerce</h3>
+        <p>Manages social DMs/comments, handles common customer questions, and assists with online order intake across channels.</p>
+        <div class="service-tag">Social + Orders + Support</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⭐</div>
+        <h3>Review + Reputation</h3>
+        <p>Monitors new reviews and sends fast, on-brand responses to protect trust and strengthen local credibility.</p>
+        <div class="service-tag">Reputation Protection</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">♻️</div>
+        <h3>Reactivation</h3>
+        <p>Re-engages old leads and inactive customers with timed campaigns so dormant contacts return as new revenue opportunities.</p>
+        <div class="service-tag">Win-Back Engine</div>
+      </div>
+      <div class="service-card reveal" style="border-color: rgba(232,160,69,0.4); background: rgba(232,160,69,0.05);">
+        <div class="service-icon">🔐</div>
+        <h3>Owner-Control Dashboard</h3>
+        <p>Track every touchpoint, control approvals, and choose self-managed or Brinkline-managed maintenance at any time.</p>
+        <div class="service-tag" style="background:rgba(27,45,79,0.1);color:var(--navy);">Full Visibility</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE CALL INTELLIGENCE -->
+<section class="callintel" id="callintel">
+  <div class="container">
+    <p class="section-label reveal">AI Layer</p>
+    <h2 class="section-title reveal">One AI layer that tracks<br><em style="font-style:italic;color:var(--amber);">every customer touchpoint.</em></h2>
+    <p class="section-sub reveal">From first inquiry to closed sale, your AI layer routes leads, updates records, and flags what needs attention without replacing your existing team.</p>
+
+    <div class="callintel-inner">
+      <div class="reveal">
+        <div class="callintel-ui">
+          <div class="callintel-bar">
+            <div class="callintel-dot" style="background:#ff6058"></div>
+            <div class="callintel-dot" style="background:#ffbb2c"></div>
+            <div class="callintel-dot" style="background:#28ca41"></div>
+            <div class="call-live-badge">System Live</div>
+          </div>
+
+          <div class="call-transcript">
+            <div class="call-line client">
+              <span class="who">Lead</span>
+              <span class="text">"Hey, I just submitted your form. Can someone reach out today?"</span>
+            </div>
+            <div class="call-line agent">
+              <span class="who">Agent</span>
+              <span class="text">"Absolutely. I have your request and can get you booked this afternoon."</span>
+            </div>
+          </div>
+
+          <div class="ai-suggestion">
+            <div class="ai-suggestion-label">
+              ✦ Brinkline AI Suggests
+            </div>
+            <div class="ai-suggestion-text">
+              "Lead came from Facebook ad set B. Priority is high. Offer two open times and trigger a text reminder if no reply in 10 minutes."
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <ul class="callintel-features">
+          <li class="reveal">
+            <div class="ci-icon">🧠</div>
+            <div class="ci-text">
+              <h4>Unified Activity Tracking</h4>
+              <p>Every response, booking, support chat, and follow-up is logged in one place so you can see the full customer journey.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="ci-icon">📋</div>
+            <div class="ci-text">
+              <h4>Non-Invasive Integrations</h4>
+              <p>We layer automation on top of your current tools and accounts, so you do not need to rip out your entire stack.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="ci-icon">📈</div>
+            <div class="ci-text">
+              <h4>Approval-Based Automation</h4>
+              <p>You decide what runs automatically and what requires review. Nothing sends blindly and everything is adjustable.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="ci-icon">🔒</div>
+            <div class="ci-text">
+              <h4>Managed or Self-Managed</h4>
+              <p>Your team can operate the platform directly, or Brinkline can handle maintenance, tuning, and reporting for you.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <p class="section-label reveal">How It Works</p>
+    <h2 class="section-title reveal">Modernize first.<br>Automate second.</h2>
+    <p class="section-sub reveal">A clear rollout path from outdated setup to a reliable AI-assisted operating system.</p>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Systems Audit</h3>
+        <p>We map your current website, lead flow, response speed, and bottlenecks across sales and support.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>Engine Upgrade</h3>
+        <p>We modernize key components first so your business has a stable foundation for automation and tracking.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>Agent Deployment</h3>
+        <p>We launch your AI agents for lead response, bookings, support, reviews, and sales follow-up with your rules.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <h3>Optimize & Maintain</h3>
+        <p>You get ongoing performance insights, and choose whether optimization is handled by your team or by Brinkline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS: Sales -->
+<section class="focus">
+  <div class="container">
+    <div class="focus-grid">
+      <div>
+        <p class="section-label reveal">Control and Visibility</p>
+        <h2 class="section-title reveal">Nothing invasive.<br>Nothing hidden.</h2>
+        <p class="section-sub reveal">Our AI layer sits on top of your existing systems. Your business owns the accounts, controls the automations, and sees every action.</p>
+        <ul class="focus-list reveal">
+          <li>
+            <div class="focus-check">✓</div>
+            Your team retains ownership of all platforms and data
+          </li>
+          <li>
+            <div class="focus-check">✓</div>
+            Optional approval gates before messages are sent
+          </li>
+          <li>
+            <div class="focus-check">✓</div>
+            Full event logs for response, bookings, and support activity
+          </li>
+          <li>
+            <div class="focus-check">✓</div>
+            Role-based access for team members and managers
+          </li>
+          <li>
+            <div class="focus-check">✓</div>
+            Optional Brinkline maintenance with transparent reporting
+          </li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <div class="focus-visual">
+          <div class="stat-row">
+            <div class="stat-card">
+              <div class="num">100%</div>
+              <div class="label">Client-owned accounts and data</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">24/7</div>
+              <div class="label">Instant AI lead and support coverage</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">1 View</div>
+              <div class="label">Unified tracking across channels</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">2 Modes</div>
+              <div class="label">Self-managed or Brinkline-managed</div>
+            </div>
+          </div>
+          <div class="focus-quote">
+            "You never lose ownership. We can run maintenance, but your business stays in control."
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <p class="section-label reveal">Engagement Options</p>
+    <h2 class="section-title reveal">Pick the rollout depth<br>that fits your team.</h2>
+    <p class="section-sub reveal">Each plan includes modernization mapping, AI setup, and training so your team can confidently run the system.</p>
+
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Launch</h3>
+        <p class="plan-desc">Best for businesses starting modernization and needing the highest-impact automations first.</p>
+        <div class="plan-price">$500 <span>setup</span></div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem;">+ $150/mo maintenance</p>
+        <ul class="plan-features">
+          <li>Systems audit and modernization blueprint</li>
+          <li>Lead response agent (site + Facebook)</li>
+          <li>Appointment setter agent (core flows)</li>
+          <li>Baseline tracking dashboard</li>
+          <li>Monthly optimization review</li>
+        </ul>
+        <a href="#contact" class="plan-outline">Get Started</a>
+      </div>
+
+      <div class="plan featured reveal">
+        <div class="plan-badge">Most Popular</div>
+        <h3>Scale Layer</h3>
+        <p class="plan-desc">For companies ready to automate front-desk operations, customer communication, and sales follow-up.</p>
+        <div class="plan-price">$1,500 <span>setup</span></div>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:0.3rem;">+ $400/mo management</p>
+        <ul class="plan-features">
+          <li>Everything in Launch</li>
+          <li>Customer support and review responder agents</li>
+          <li>Sales follow-up agent with SMS workflows</li>
+          <li>Advanced tracking and conversion reporting</li>
+          <li>Weekly system tuning and recommendations</li>
+          <li>Team SOP and handoff documentation</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Get Started</a>
+      </div>
+
+      <div class="plan reveal">
+        <h3>Managed Partner</h3>
+        <p class="plan-desc">Brinkline acts as your ongoing AI operations partner while your team keeps approval and ownership.</p>
+        <div class="plan-price">$2,500 <span>setup</span></div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem;">+ $750/mo management</p>
+        <ul class="plan-features">
+          <li>Everything in Scale Layer</li>
+          <li>Dedicated maintenance and performance ownership</li>
+          <li>Custom integrations for your stack</li>
+          <li>Priority support and fast issue resolution</li>
+          <li>Staff onboarding and workflow QA</li>
+          <li>Quarterly AI roadmap planning</li>
+        </ul>
+        <a href="#contact" class="plan-outline">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2 class="section-title">Ready to modernize your system<br>and launch your AI layer?</h2>
+      <p class="section-sub">Sign up to recieve a client catered stragety.</p>
+      <a href="#contact" class="btn-primary open-call-modal" data-source="Contact CTA">Request Your Free Modernization Plan →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CALL MODAL -->
+<div class="modal-overlay" id="call-modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="call-modal-title">
+    <button type="button" class="modal-close" id="close-call-modal" aria-label="Close form">×</button>
+    <h3 class="modal-title" id="call-modal-title">Request Your Free Modernization Plan</h3>
+    <p class="modal-sub">Share your details and priorities. When you click send, an email is created and addressed to hello@brinkline.net with everything pre-filled.</p>
+
+    <form class="modal-form" id="systems-call-form">
+      <input type="hidden" name="page_source" id="page-source" value="Website">
+      <div class="modal-grid">
+        <div class="modal-field">
+          <label for="full-name">Full Name *</label>
+          <input id="full-name" name="full_name" type="text" required>
+        </div>
+        <div class="modal-field">
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div class="modal-field">
+          <label for="phone">Phone *</label>
+          <input id="phone" name="phone" type="tel" required>
+        </div>
+        <div class="modal-field">
+          <label for="company">Company *</label>
+          <input id="company" name="company" type="text" required>
+        </div>
+        <div class="modal-field">
+          <label for="service-interest">Service Interest *</label>
+          <select id="service-interest" name="service_interest" required>
+            <option value="">Select one</option>
+            <option>Digital Foundation Rebuild</option>
+            <option>CRM + Workflow Integration</option>
+            <option>Lead Response Agent</option>
+            <option>Appointment Setter Agent</option>
+            <option>Sales Follow-Up Agent</option>
+            <option>Social Commerce Agent</option>
+            <option>Review + Reputation Agent</option>
+            <option>Reactivation Agent</option>
+            <option>Owner-Control Dashboard</option>
+            <option>Full Modernization + AI Layer</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label for="business-type">Business Type *</label>
+          <select id="business-type" name="business_type" required>
+            <option value="">Select one</option>
+            <option>Sales Agency</option>
+            <option>Home Services</option>
+            <option>Professional Services</option>
+            <option>Healthcare / Wellness</option>
+            <option>Real Estate</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label for="lead-volume">Monthly Lead Volume *</label>
+          <select id="lead-volume" name="lead_volume" required>
+            <option value="">Select one</option>
+            <option>0-25 leads</option>
+            <option>26-75 leads</option>
+            <option>76-200 leads</option>
+            <option>200+ leads</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label for="timeline">Desired Timeline *</label>
+          <select id="timeline" name="timeline" required>
+            <option value="">Select one</option>
+            <option>ASAP (this month)</option>
+            <option>30-60 days</option>
+            <option>60-90 days</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+        <div class="modal-field full">
+          <label for="management-preference">Management Preference *</label>
+          <select id="management-preference" name="management_preference" required>
+            <option value="">Select one</option>
+            <option>We want to run it in-house after setup</option>
+            <option>We want Brinkline to maintain it</option>
+            <option>Hybrid (shared maintenance)</option>
+          </select>
+        </div>
+        <div class="modal-field full">
+          <label for="goals">What do you want to improve first? *</label>
+          <textarea id="goals" name="goals" required placeholder="Example: Faster lead response, fewer missed follow-ups, and better booking rates."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary modal-submit">Send Request</button>
+      <p class="modal-note">Personal info fields are required so we can follow up with you directly.</p>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Brinkline</strong> — AI Solutions for Growing Businesses<br>
+  <span style="margin-top:0.6rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;">
+    <a href="#services" style="color:rgba(255,255,255,0.4);text-decoration:none;">Services</a>
+    <a href="#callintel" style="color:rgba(255,255,255,0.4);text-decoration:none;">AI Layer</a>
+    <a href="#pricing" style="color:rgba(255,255,255,0.4);text-decoration:none;">Pricing</a>
+    <a href="about.html" style="color:rgba(255,255,255,0.4);text-decoration:none;">About</a>
+    <a href="mailto:hello@brinkline.net" style="color:rgba(255,255,255,0.4);text-decoration:none;">hello@brinkline.net</a>
+  </span>
+  <span style="margin-top:0.8rem;display:block;color:rgba(255,255,255,0.25);">© 2026 Brinkline. All rights reserved.</span>
+</footer>
+
+<script>
+  // Scroll reveal - add hidden first so elements start invisible, then animate in
+  const reveals = document.querySelectorAll('.reveal');
+  
+  // Only animate if IntersectionObserver is supported and page is loaded
+  if ('IntersectionObserver' in window) {
+    reveals.forEach(el => el.classList.add('hidden'));
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.remove('hidden');
+            entry.target.classList.add('visible');
+          }, i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+  }
+
+  const callModal = document.getElementById('call-modal');
+  const openModalButtons = document.querySelectorAll('.open-call-modal');
+  const closeModalButton = document.getElementById('close-call-modal');
+  const callForm = document.getElementById('systems-call-form');
+  const pageSourceInput = document.getElementById('page-source');
+
+  const closeCallModal = () => {
+    if (!callModal) return;
+    callModal.classList.remove('is-open');
+    callModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  };
+
+  const openCallModal = (sourceLabel) => {
+    if (!callModal) return;
+    callModal.classList.add('is-open');
+    callModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    if (pageSourceInput && sourceLabel) pageSourceInput.value = sourceLabel;
+    const firstInput = callModal.querySelector('input:not([type="hidden"]), select, textarea');
+    if (firstInput) firstInput.focus();
+  };
+
+  openModalButtons.forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      openCallModal(btn.dataset.source || 'Website CTA');
+    });
+  });
+
+  if (closeModalButton) {
+    closeModalButton.addEventListener('click', closeCallModal);
+  }
+
+  if (callModal) {
+    callModal.addEventListener('click', (event) => {
+      if (event.target === callModal) closeCallModal();
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeCallModal();
+  });
+
+  if (callForm) {
+    callForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(callForm);
+      const subject = `New Free Systems Call Request - ${formData.get('company')}`;
+      const bodyLines = [
+        'New Systems Call Request',
+        '',
+        `Name: ${formData.get('full_name')}`,
+        `Email: ${formData.get('email')}`,
+        `Phone: ${formData.get('phone')}`,
+        `Company: ${formData.get('company')}`,
+        `Service Interest: ${formData.get('service_interest')}`,
+        `Business Type: ${formData.get('business_type')}`,
+        `Monthly Lead Volume: ${formData.get('lead_volume')}`,
+        `Timeline: ${formData.get('timeline')}`,
+        `Management Preference: ${formData.get('management_preference')}`,
+        `CTA Source: ${formData.get('page_source')}`,
+        '',
+        'Primary Goals:',
+        `${formData.get('goals')}`
+      ];
+
+      const mailtoUrl = `mailto:hello@brinkline.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+      window.location.href = mailtoUrl;
+      closeCallModal();
+      callForm.reset();
+    });
+  }
+</script>
+</body>
+</html>
