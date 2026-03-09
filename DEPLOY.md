@@ -45,3 +45,33 @@ Typical records are:
 - Main page: `index.html`
 - About page: `about.html`
 - Internal links are set to `index.html` for production.
+
+## Form Email Setup (Direct Send)
+
+The form now posts to a Vercel function at `api/send-lead.js` (no mailto popup).
+
+### 1) Create a Resend account and API key
+
+1. Go to https://resend.com
+2. Create an API key.
+3. In Vercel project settings, add env var:
+   - `RESEND_API_KEY` = your key
+
+### 2) Verify your sending domain in Resend
+
+1. Add your domain in Resend (`brinkline.net` or a subdomain like `mail.brinkline.net`).
+2. Add the DNS records Resend provides in Cloudflare (DKIM/SPF records).
+3. Wait until Resend shows the domain as verified.
+
+### 3) Set these Vercel env vars
+
+- `LEAD_TO_EMAIL=hello@brinkline.net`
+- `LEAD_FROM_EMAIL=hello@brinkline.net`
+
+Then redeploy the project.
+
+### 4) Receive email at hello@
+
+If you are using Cloudflare Email Routing, make sure:
+- `hello@brinkline.net` route exists
+- it forwards to your inbox destination

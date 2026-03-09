@@ -858,7 +858,7 @@
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="call-modal-title">
     <button type="button" class="modal-close" id="close-call-modal" aria-label="Close form">×</button>
     <h3 class="modal-title" id="call-modal-title">Request Your Free Modernization Plan</h3>
-    <p class="modal-sub">Share your details and priorities. When you click send, an email is created and addressed to hello@brinkline.net with everything pre-filled.</p>
+    <p class="modal-sub">Share your details and priorities. When you click send, your request is delivered directly to hello@brinkline.net.</p>
 
     <form class="modal-form" id="systems-call-form">
       <input type="hidden" name="page_source" id="page-source" value="About Page">
@@ -1017,32 +1017,39 @@
   });
 
   if (callForm) {
-    callForm.addEventListener('submit', (event) => {
+    callForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       const formData = new FormData(callForm);
-      const subject = `New Free Systems Call Request - ${formData.get('company')}`;
-      const bodyLines = [
-        'New Systems Call Request',
-        '',
-        `Name: ${formData.get('full_name')}`,
-        `Email: ${formData.get('email')}`,
-        `Phone: ${formData.get('phone')}`,
-        `Company: ${formData.get('company')}`,
-        `Service Interest: ${formData.get('service_interest')}`,
-        `Business Type: ${formData.get('business_type')}`,
-        `Monthly Lead Volume: ${formData.get('lead_volume')}`,
-        `Timeline: ${formData.get('timeline')}`,
-        `Management Preference: ${formData.get('management_preference')}`,
-        `CTA Source: ${formData.get('page_source')}`,
-        '',
-        'Primary Goals:',
-        `${formData.get('goals')}`
-      ];
+      const submitBtn = callForm.querySelector('.modal-submit');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
 
-      const mailtoUrl = `mailto:hello@brinkline.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-      window.location.href = mailtoUrl;
-      closeCallModal();
-      callForm.reset();
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const response = await fetch('/api/send-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error('Request failed');
+        }
+
+        closeCallModal();
+        callForm.reset();
+        alert('Request sent. We will follow up with you shortly.');
+      } catch (error) {
+        alert('We could not send automatically. Please email hello@brinkline.net directly.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Request';
+        }
+      }
     });
   }
 </script>
