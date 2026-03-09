@@ -63,8 +63,13 @@ module.exports = async (req, res) => {
   const resendData = await resendResponse.json();
 
   if (!resendResponse.ok) {
+    console.error("Resend send failed", {
+      status: resendResponse.status,
+      resendData
+    });
     return res.status(502).json({ error: "Email provider error", details: resendData });
   }
 
+  console.log("Lead email sent", { id: resendData.id || null, toEmail, fromEmail });
   return res.status(200).json({ ok: true, id: resendData.id || null });
 };

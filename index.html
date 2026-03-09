@@ -1527,14 +1527,16 @@
         });
 
         if (!response.ok) {
-          throw new Error('Request failed');
+          const err = await response.json().catch(() => ({}));
+          const detail = err?.details?.message || err?.details?.error || err?.error || 'Request failed';
+          throw new Error(detail);
         }
 
         closeCallModal();
         callForm.reset();
         alert('Request sent. We will follow up with you shortly.');
       } catch (error) {
-        alert('We could not send automatically. Please email hello@brinkline.net directly.');
+        alert(`We could not send automatically. ${error.message || ''}`.trim());
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
